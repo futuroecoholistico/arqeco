@@ -77,7 +77,7 @@ export function Price({ opt }: { opt: PlanOpt | undefined }) {
   return (
     <div>
       {off > 0 && compare && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground"><span className="line-through">{brl(compare)}</span><span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground">{offLabel}% off</span></p>
+        <p className="flex items-center gap-2 text-sm text-muted-foreground"><span className="line-through">{brl(compare)}</span><span className="rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary-foreground">Black Friday · {offLabel}% off</span></p>
       )}
       <p className="font-display text-3xl font-semibold">{opt.is_starting_price && <span className="mr-1 text-sm font-normal text-muted-foreground">a partir de</span>}{brl(cents)}{opt.price_per_room && <span className="ml-1 text-sm font-normal text-muted-foreground">/ ambiente</span>}</p>
       {!opt.price_per_room && opt.installments ? <p className="text-xs text-muted-foreground">ou {opt.installments}x de {brl(Math.ceil(cents / opt.installments))}</p> : null}
@@ -150,8 +150,18 @@ export function PlansGrid() {
   const [modes, setModes] = useState<Record<string, number>>({});
   const viewers = useLiveViewers();
   const roomLabels = plans.data?.find((p) => !p.service_plan_options.some((o) => o.price_per_room))?.service_plan_options.map((o) => o.rooms_label) ?? [];
+  const hasDiscount = plans.data?.some((p) => p.service_plan_options.some((o) => o.price_cents != null && o.compare_at_price_cents != null && o.compare_at_price_cents > o.price_cents)) ?? false;
   return (
     <>
+        {hasDiscount && (
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 bg-foreground px-6 py-5 text-background" role="note" aria-label="Ofertas de Black Friday">
+            <p className="flex flex-col border-2 border-accent px-4 py-2 text-center leading-none">
+              <span className="font-display text-2xl font-semibold italic">Black</span>
+              <span className="mt-1 text-[11px] font-bold uppercase tracking-[0.32em] text-accent">Friday</span>
+            </p>
+            <p className="min-w-0 flex-1 basis-56 text-sm leading-relaxed">Os descontos que você vê hoje nos planos são ofertas especiais de <strong>Black Friday</strong>.</p>
+          </div>
+        )}
         {roomLabels.length > 0 && (
           <div className="mt-10">
             <p className="text-sm font-semibold">Agora escolha o tamanho do seu projeto.</p>
