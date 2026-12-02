@@ -28,3 +28,18 @@ describe("seleção de pacote", () => {
     expect(selectedPlanOption(options, "Projeto completo")).toBeUndefined();
   });
 });
+
+describe("ambientes da contratação", () => {
+  it("metragem preenchida sem tipo pede o tipo, não a metragem", async () => {
+    const { roomsProblem } = await import("./room-pricing");
+    expect(roomsProblem([{ name: "", area_m2: 25 }, { name: "", area_m2: 20 }])).toBe("Escolha o tipo dos ambientes 1 e 2 na lista (sala, quarto, cozinha...).");
+  });
+  it("tipo escolhido sem metragem pede a metragem daquele ambiente", async () => {
+    const { roomsProblem } = await import("./room-pricing");
+    expect(roomsProblem([{ name: "Sala", area_m2: 25 }, { name: "Quarto", area_m2: 0 }])).toBe("Informe a metragem aproximada do ambiente 2.");
+  });
+  it("tipo e metragem preenchidos liberam o pagamento", async () => {
+    const { roomsProblem } = await import("./room-pricing");
+    expect(roomsProblem([{ name: "Sala", area_m2: 30 }])).toBeUndefined();
+  });
+});

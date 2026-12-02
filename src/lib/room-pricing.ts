@@ -18,3 +18,13 @@ export function includedRooms(roomsLabel: string | null | undefined): number {
 export function selectedPlanOption<T extends { rooms_label: string }>(options: readonly T[], roomsLabel: string | undefined): T | undefined {
   return options.find((option) => option.rooms_label === roomsLabel);
 }
+
+/** Says exactly what is missing in the contracted rooms, or undefined when all are complete. */
+export function roomsProblem(rooms: readonly { name: string; area_m2: number }[]): string | undefined {
+  const list = (ns: number[]) => ns.length === 1 ? `do ambiente ${ns[0]}` : `dos ambientes ${ns.slice(0, -1).join(", ")} e ${ns[ns.length - 1]}`;
+  const noType = rooms.flatMap((r, i) => (r.name.trim().length < 2 ? [i + 1] : []));
+  if (noType.length) return `Escolha o tipo ${list(noType)} na lista (sala, quarto, cozinha...).`;
+  const noArea = rooms.flatMap((r, i) => (r.area_m2 > 0 ? [] : [i + 1]));
+  if (noArea.length) return `Informe a metragem aproximada ${list(noArea)}.`;
+  return undefined;
+}
