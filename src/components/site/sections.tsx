@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { Check, ChevronDown, Eye, Minus, MoveHorizontal, Quote } from "lucide-react";
+import { Check, ChevronDown, Eye, MessageCircle, Minus, MoveHorizontal, Quote } from "lucide-react";
 import projectImage from "@/assets/arqeco-project.jpg";
 import projectBeforeImage from "@/assets/arqeco-project-before.jpg";
 import varandaGourmet from "@/assets/portfolio/varanda-gourmet.jpeg.asset.json";
@@ -36,7 +36,7 @@ function usePlans() {
     queryFn: async () => {
       const { data, error } = await supabase.from("service_plans").select("id,slug,name,tagline,description,badge,cta_label,deliverables,footnote,image_url,sort_order,service_plan_options(id,rooms_label,description,price_cents,compare_at_price_cents,price_per_room,is_starting_price,installments,delivery_days,sort_order)").eq("is_active", true).order("sort_order");
       if (error) throw error;
-      return (data ?? []).map((p) => ({ ...p, service_plan_options: [...p.service_plan_options].sort((a, b) => a.sort_order - b.sort_order) }));
+      return (data ?? []).map((p) => ({ ...p, service_plan_options: p.service_plan_options.filter((o) => o.price_cents != null).sort((a, b) => a.sort_order - b.sort_order) }));
     },
   });
 }
@@ -201,7 +201,14 @@ export function PlansGrid() {
             );
           })}
         </div>
-
+        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <p className="font-display text-2xl font-semibold">Ficou com alguma dúvida? Fale com nosso time!</p>
+          <Button asChild variant="editorial" size="lg" className="h-auto max-w-full whitespace-normal py-3">
+            <a href="https://wa.me/5511964710505" target="_blank" rel="noopener noreferrer" aria-label="Fale com nosso time pelo WhatsApp: (11) 96471-0505">
+              <MessageCircle className="shrink-0" /> WhatsApp · (11) 96471-0505
+            </a>
+          </Button>
+        </div>
     </>
   );
 }
