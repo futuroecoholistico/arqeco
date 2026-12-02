@@ -1,5 +1,5 @@
 # ARQECO roadmap
-- [ ] Preço conforme ambientes: corrigir seleção; aplicar R$ 750/1, R$ 1.300/3 e R$ 2.100/6 após confirmar a qual plano se aplicam; manter pacote de 2 e excedente por metragem.
+- [x] Preço conforme ambientes: Viver Bem 1/2/3/6 ambientes (R$ 750 / 907,40 / 1.300 / 2.100) e Viver Lifestyle 30% acima, com visita no local e laudo técnico (Grande São Paulo).
 - [x] Reposicionar o Dossiê logo após os serviços da home e substituir as imagens das galerias pelas seis enviadas; conferido em computador e celular.
 - [ ] Ativar e verificar envio dos e-mails de confirmação ARQECO: domínio notify.arquiteturaecologica.com.br configurado, mensagens preparadas e site publicado; aguarda a verificação do domínio terminar para confirmar o envio com o remetente da ARQECO.
 - [x] Compra sem escolha de categoria; contratação sem horário e agenda protegida por pagamento confirmado, disponível após pagar e no painel.

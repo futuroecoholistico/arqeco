@@ -181,7 +181,7 @@ function PlanReferrals({ userId, origin }: { userId: string; origin: string }) {
     <section className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-semibold">Indique os planos ARQECO</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Projeto Start é gratuito e não monetiza, então rende 10 ecos por pessoa que criar a conta pelo seu link e gerar o Dossiê Eco-Holístico. Viver Bem e Viver Lifestyle rendem 10% do valor do plano vendido (Viver Bem R$ 907,40 → R$ 90,74; Viver Lifestyle R$ 1.480,00 → R$ 148,00; cada ambiente extra R$ 258,70 → R$ 25,87). Só é creditado quando o cliente fecha e paga a compra do projeto, e é pago sempre no dia 20 do mês seguinte à compra. Seus ecos valem desconto: 100 ecos = R$ 100,00 nos planos de projetos de interiores.</p>
+        <p className="mt-1 text-sm text-muted-foreground">Projeto Start é gratuito e não monetiza, então rende 10 ecos por pessoa que criar a conta pelo seu link e gerar o Dossiê Eco-Holístico. Viver Bem e Viver Lifestyle rendem 10% do valor do plano vendido (por exemplo: Viver Bem de 2 ambientes, R$ 907,40 → R$ 90,74; Viver Lifestyle de 3 ambientes, R$ 1.690,00 → R$ 169,00). Só é creditado quando o cliente fecha e paga a compra do projeto, e é pago sempre no dia 20 do mês seguinte à compra. Seus ecos valem desconto: 100 ecos = R$ 100,00 nos planos de projetos de interiores.</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-4">
         {[["Ecos acumulados", `${ecoTotal} ecos`], ["A receber", brl(toReceive)], ["Recebido", brl(received)], ["Próximo pagamento", next ? new Date(`${next}T12:00:00`).toLocaleDateString("pt-BR") : "—"]].map(([k, v]) => (

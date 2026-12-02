@@ -26,7 +26,8 @@ const comparison: [string, string, string][] = [
   ["Formato", "Projeto sustentável", "Projeto sustentável ampliado"], ["Projeto de interiores", "✓", "✓"], ["Layout", "✓", "✓"], ["Estilo e estética", "✓", "✓"],
   ["Visualização 3D personalizada", "✓", "✓"], ["Lista de materiais", "✓", "✓"], ["Curadoria ArqEco", "✓", "✓"],
   ["Sustentabilidade", "✓", "✓"], ["Conforto ambiental", "✓", "✓"], ["Rotina e hábitos", "—", "✓"],
-  ["Biofilia", "—", "✓"], ["Neuroarquitetura", "—", "✓"], ["Dossiê Eco-Holístico", "Bônus", "Bônus"],
+  ["Biofilia", "—", "✓"], ["Neuroarquitetura", "—", "✓"], ["Visita no local para medições*", "—", "✓"], ["Laudo técnico de reforma*", "—", "✓"],
+  ["Dossiê Eco-Holístico", "Bônus", "Bônus"],
 ];
 
 function usePlans() {
@@ -213,6 +214,7 @@ export function ComparisonTable() {
         <thead className="sticky top-20 z-10 bg-card"><tr className="border-b border-border text-left text-[11px] uppercase tracking-[0.14em] text-muted-foreground"><th className="px-6 py-3 font-semibold" /><th className="px-4 py-3">Viver Bem</th><th className="px-4 py-3">Viver Lifestyle</th></tr></thead>
         <tbody>{comparison.map(([f, ...v]) => <tr key={f} className="border-b border-border last:border-0"><td className="px-6 py-3">{f}</td>{v.map((c, i) => <td key={i} className="px-4 py-3">{c === "✓" ? <Check className="size-4 text-primary" /> : c === "—" ? <Minus className="size-4 text-muted-foreground/50" /> : <span className="text-xs text-muted-foreground">{c}</span>}</td>)}</tr>)}</tbody>
       </table>
+      <p className="px-6 py-4 text-xs text-muted-foreground">* Somente para imóveis na Grande São Paulo.</p>
     </div>
   );
 }
