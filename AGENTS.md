@@ -23,6 +23,7 @@
 - Affiliate sales arrive via signed webhook `/api/public/conversions` (HMAC per supplier secret); commission = sale × product commission_rate, stored on the conversion row — keeps payouts auditable.
 - Partner approval and product review run through admin-checked SECURITY DEFINER SQL functions — atomic creation of supplier/catalog rows without exposing admin keys.
 - Plans/prices live in `service_plans`/`service_plan_options`; never hardcode prices in UI.
+- Resolve package choices by exact room label; never fall back to another priced option, because display and checkout must refer to the same package.
 - Zoe is available only to authenticated architects/designers with the `professional` role; enforce this on the server because client visibility is not access control.
 - Prepare booking totals without a slot through `prepare_service_booking`; reserve meetings atomically through owner-scoped `schedule_paid_booking` only after confirmed payment to prevent unpaid reservations and double booking.
 - Extra rooms use a configurable unit price on each plan option and a booking quantity; `prepare_service_booking` calculates their subtotal server-side.

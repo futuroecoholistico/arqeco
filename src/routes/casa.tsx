@@ -10,6 +10,8 @@ export const Route = createFileRoute("/casa")({
     { name: "description", content: "Renove sua casa sem obra e sem improviso, ou planeje sua construção do jeito certo. Planos com preço fechado e 3D antes de gastar." },
     { property: "og:title", content: "Para sua casa — ARQECO" },
     { property: "og:description", content: "Acorde num lar que descansa você. Planos de interiores online com 3D e lista de compras." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Casa,
 });

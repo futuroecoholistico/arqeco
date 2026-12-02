@@ -16,6 +16,7 @@ import startDossie from "@/assets/planos/plano-start-dossie.jpeg.asset.json";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { brl } from "@/components/PartnerShell";
+import { selectedPlanOption } from "@/lib/room-pricing";
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-forest-soft"><span className="h-px w-8 bg-forest-soft" />{children}</p>;
@@ -164,11 +165,9 @@ export function PlansGrid() {
           {plans.isError && <p className="text-sm text-muted-foreground">Não foi possível carregar os planos agora.</p>}
           {plans.data?.map((p, idx) => {
             const perRoom = p.service_plan_options.some((o) => o.price_per_room);
-            const priced = p.service_plan_options.find((o) => o.price_cents != null);
-            const byLabel = p.service_plan_options.find((o) => o.rooms_label === roomLabels[rooms]);
             const opt = perRoom
               ? p.service_plan_options[modes[p.id] ?? 0]
-              : byLabel?.price_cents != null ? byLabel : priced ?? byLabel ?? p.service_plan_options[0];
+              : selectedPlanOption(p.service_plan_options, roomLabels[rooms]);
             const featured = idx === 0;
             return (
               <article key={p.id} className={`plan-card relative flex flex-col overflow-hidden border p-7 ${featured ? "border-primary bg-card" : "border-border bg-card"}`}>

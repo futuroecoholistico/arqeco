@@ -14,3 +14,7 @@ export function includedRooms(roomsLabel: string | null | undefined): number {
   const m = roomsLabel?.match(/\d+/);
   return m ? Number(m[0]) : 1;
 }
+
+export function selectedPlanOption<T extends { rooms_label: string }>(options: readonly T[], roomsLabel: string | undefined): T | undefined {
+  return options.find((option) => option.rooms_label === roomsLabel);
+}
