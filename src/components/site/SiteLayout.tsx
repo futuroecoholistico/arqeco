@@ -77,7 +77,7 @@ function SiteFooter() {
     <footer className="bg-sidebar pb-20 text-sidebar-foreground md:pb-0">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:grid-cols-2 lg:grid-cols-5">
         <div><img src={compactLogoAsset.url} alt="ARQECO" width={500} height={500} className="h-14 w-auto object-contain" /><p className="mt-3 text-xs opacity-70">Arquitetura ecológica, projetos e escolhas conscientes.</p></div>
-        <FooterCol title="Para sua casa" links={[["Planos de interiores", "/casa"], ["Construir ou reformar", "/construir"], ["Dossiê gratuito", "/diagnostico"], ["Meus projetos", "/painel"]]} />
+        <FooterCol title="Para sua casa" links={[["Planos de interiores", "/casa"], ["Construir ou reformar", "/construir"], ["Dossiê Eco-Holístico", "/diagnostico"], ["Meus projetos", "/painel"]]} />
         <FooterCol title="Para seu negócio" links={[["Well Spaces Business", "/negocio"], ["Pedir orçamento", "/orcamento"], ["Portfólio", "/portfolio"]]} />
         <FooterCol title="Profissionais e parceiros" links={[["Arquitetos e designers", "/profissionais"], ["Programa de indicação", "/afiliado"], ["Curadoria e Índice", "/curadoria"], ["Fornecedores e creators", "/parceiros"]]} />
         <FooterCol title="Legal" links={[["Termos de uso", "/termos"], ["Política de Privacidade (LGPD)", "/privacidade"], ["Cookies", "/cookies"], ["Fale com o encarregado", "mailto:contato.arquiteturaecologica@gmail.com"]]} />

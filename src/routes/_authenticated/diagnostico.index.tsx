@@ -16,6 +16,7 @@ import { uploadImagem, analisarAmbiente } from "@/lib/diagnostico.functions";
 import { RelatorioView } from "@/components/eco/RelatorioView";
 import { Button } from "@/components/ui/button";
 import { PartnerShell } from "@/components/PartnerShell";
+import { safeStripeEnvironment } from "@/lib/stripe";
 import { REF_STORAGE_KEY } from "@/lib/referrals";
 
 export const Route = createFileRoute("/_authenticated/diagnostico/")({
@@ -75,7 +76,7 @@ function WizardPage() {
     setEtapa("processando");
     try {
       const { id, resultado, imagemOriginalUrl, bloqueado } = await analisar({
-        data: { tipoAmbiente: tipo, imagemPath, respostas: prepararRespostasQuestionario(tipo, respostas), documentoMarca, ref: localStorage.getItem(REF_STORAGE_KEY) },
+        data: { tipoAmbiente: tipo, imagemPath, respostas: prepararRespostasQuestionario(tipo, respostas), documentoMarca, ref: localStorage.getItem(REF_STORAGE_KEY), environment: safeStripeEnvironment() },
       });
       setDiagId(id);
       setResultado(resultado);
@@ -89,7 +90,7 @@ function WizardPage() {
   }
 
   return (
-    <PartnerShell eyebrow="Projeto Start · Gratuito" title="Dossiê Eco-Holístico"><div className="mx-auto max-w-5xl py-6">
+    <PartnerShell eyebrow="Projeto Start" title="Dossiê Eco-Holístico"><div className="mx-auto max-w-5xl py-6">
       <StepIndicator etapa={etapa} />
 
       {etapa === "tipo" && (

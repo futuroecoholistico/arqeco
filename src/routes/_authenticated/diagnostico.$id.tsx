@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { buscarDiagnostico } from "@/lib/diagnostico.functions";
 import { RelatorioView } from "@/components/eco/RelatorioView";
 import { PartnerShell } from "@/components/PartnerShell";
+import { safeStripeEnvironment } from "@/lib/stripe";
 
 export const Route = createFileRoute("/_authenticated/diagnostico/$id")({
   head: () => ({
@@ -26,7 +27,7 @@ function DiagnosticoDetalhe() {
   const buscar = useServerFn(buscarDiagnostico);
   const { data, isLoading, error } = useQuery({
     queryKey: ["diagnostico", id],
-    queryFn: () => buscar({ data: { id } }),
+    queryFn: () => buscar({ data: { id, environment: safeStripeEnvironment() } }),
   });
 
   return (

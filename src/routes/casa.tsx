@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { DossiePriceNote } from "@/components/eco/DossiePaywall";
 import { ArrowRight, Building2, Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -23,7 +24,7 @@ const faq: [string, string][] = [
   ["O que está incluído em cada plano?", "Cada plano tem seus próprios entregáveis. Consulte a tabela comparativa."],
   ["Recebo projeto em 3D?", "Nos planos em que o 3D estiver incluído, sim."],
   ["A ArqEco vende os produtos?", "Não. Os produtos são vendidos diretamente pelos fornecedores parceiros."],
-  ["O Dossiê Eco-Holístico está incluído?", "Sim. Todos os pacotes de projeto ARQECO recebem o Dossiê Eco-Holístico como bônus gratuito."],
+  ["O Dossiê Eco-Holístico está incluído?", "Sim. Todos os pacotes de projeto ARQECO recebem o relatório completo do Dossiê Eco-Holístico como bônus, sem precisar de assinatura."],
   ["E se eu for construir ou reformar?", "Peça um orçamento: o projeto completo é sob medida e o prazo é definido na proposta."],
 ];
 
@@ -44,10 +45,11 @@ function Casa() {
         <div className="mt-16 grid gap-6 lg:grid-cols-2">
           <article className="flex min-w-0 flex-col border border-dashed border-primary bg-secondary p-7 md:p-10">
             <Gift className="size-8 text-primary" aria-hidden="true" />
-            <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Gratuito</p>
-            <h3 className="mt-3 font-display text-3xl font-semibold">Diagnóstico gratuito do seu ambiente</h3>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">O Dossiê Eco-Holístico é uma leitura gratuita de harmonização do seu ambiente — cores, iluminação, tapetes, quadros, plantas e cristais. Não é um projeto de interiores: é um primeiro olhar, com carinho, sobre o espaço onde você vive.</p>
-            <div className="mt-auto pt-8"><Button asChild variant="paper"><Link to="/diagnostico">Receber meu dossiê <ArrowRight /></Link></Button></div>
+            <p className="mt-8 text-[10px] font-bold uppercase tracking-[0.2em] text-primary">Introdução gratuita</p>
+            <h3 className="mt-3 font-display text-3xl font-semibold">Diagnóstico do seu ambiente</h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">O Dossiê Eco-Holístico é uma leitura de harmonização do seu ambiente — cores, iluminação, tapetes, quadros, plantas e cristais. Não é um projeto de interiores: é um primeiro olhar, com carinho, sobre o espaço onde você vive.</p>
+            <DossiePriceNote className="mt-3 text-sm font-semibold text-primary" />
+            <div className="mt-auto pt-8"><Button asChild variant="paper"><Link to="/diagnostico">Começar meu dossiê <ArrowRight /></Link></Button></div>
           </article>
           <article className="flex min-w-0 flex-col bg-forest p-7 text-primary-foreground md:p-10">
             <Building2 className="size-8 text-accent" aria-hidden="true" />

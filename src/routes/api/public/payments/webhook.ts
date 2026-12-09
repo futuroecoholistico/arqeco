@@ -67,6 +67,35 @@ async function updateBooking(session: any, kind: "paid" | "pending" | "failed") 
   }
 }
 
+// Dossiê subscriptions: the signed webhook is the only writer of public.subscriptions.
+async function syncSubscription(sub: any, env: StripeEnv, deleted = false) {
+  if (!sub?.id) return;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const item = sub.items?.data?.[0];
+  const priceId = item?.price?.lookup_key || item?.price?.metadata?.lovable_external_id || item?.price?.id;
+  const productId = typeof item?.price?.product === "string" ? item.price.product : item?.price?.product?.id;
+  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer?.id;
+  // Newer API versions put the period on the item; older ones on the subscription.
+  const start = item?.current_period_start ?? sub.current_period_start;
+  const end = item?.current_period_end ?? sub.current_period_end;
+  const row = {
+    stripe_customer_id: customerId, product_id: productId ?? "", price_id: priceId ?? "",
+    status: deleted ? "canceled" : sub.status,
+    current_period_start: start ? new Date(start * 1000).toISOString() : null,
+    current_period_end: end ? new Date(end * 1000).toISOString() : null,
+    cancel_at_period_end: !!sub.cancel_at_period_end,
+    environment: env, updated_at: new Date().toISOString(),
+  };
+  const userId = sub.metadata?.userId;
+  if (typeof userId === "string" && /^[0-9a-f-]{36}$/i.test(userId) && customerId) {
+    const { error } = await supabaseAdmin.from("subscriptions").upsert({ user_id: userId, stripe_subscription_id: sub.id, ...row }, { onConflict: "stripe_subscription_id" });
+    if (error) throw new Error(`subscription upsert failed: ${error.message}`);
+  } else {
+    const { error } = await supabaseAdmin.from("subscriptions").update(row).eq("stripe_subscription_id", sub.id).eq("environment", env);
+    if (error) throw new Error(`subscription update failed: ${error.message}`);
+  }
+}
+
 export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
@@ -87,6 +116,13 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
             case "checkout.session.async_payment_failed":
             case "checkout.session.expired":
               await updateBooking(obj, "failed");
+              break;
+            case "customer.subscription.created":
+            case "customer.subscription.updated":
+              await syncSubscription(obj, env);
+              break;
+            case "customer.subscription.deleted":
+              await syncSubscription(obj, env, true);
               break;
             default:
               console.log("Unhandled event:", event.type);

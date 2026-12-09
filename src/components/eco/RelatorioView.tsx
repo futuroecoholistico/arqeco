@@ -1,4 +1,4 @@
-import { ELEMENTOS_META, DIMENSOES_META, type EixoEstrategico, type ResultadoDiagnostico, type TipoAmbiente } from "@/domain/types";
+import { ELEMENTOS_META, DIMENSOES_META, NIVEIS_LABELS, type EixoEstrategico, type ResultadoDiagnostico, type TipoAmbiente } from "@/domain/types";
 import { ChapterArt, ElementArt } from "./ReportIllustrations";
 import { ReportVisualSummary, InterventionIcon } from "./ReportVisualSummary";
 import { ReportFeedback } from "./ReportFeedback";
@@ -7,6 +7,7 @@ import { ElementRadar } from "./ReportVisualSummary";
 
 import { ReportMoodboard } from "./ReportMoodboard";
 import { ReportEnvironmentalComfort } from "./ReportEnvironmentalComfort";
+import { DossiePaywall } from "./DossiePaywall";
 
 function ChapterHeading({ title, chapter }: { title: string; chapter: "overview" | "profile" | "strategy" | "dimensions" | "recommendations" | "plan" | "transformation" }) {
   return <div className="mb-6 flex flex-col-reverse items-start justify-between gap-4 border-b border-border/60 pb-5 sm:flex-row sm:items-center">
@@ -16,6 +17,8 @@ function ChapterHeading({ title, chapter }: { title: string; chapter: "overview"
 }
 
 export function RelatorioView({ resultado: resultadoSalvo, imagemOriginal, tipoAmbiente, bloqueado, dossieId }: { resultado: ResultadoDiagnostico; imagemOriginal: string | null; tipoAmbiente?: TipoAmbiente | undefined; bloqueado?: boolean | undefined; dossieId?: string | undefined }) {
+  // Locked reports arrive from the server already reduced to the introduction.
+  if (bloqueado) return <RelatorioGratuito resultado={resultadoSalvo} imagemOriginal={imagemOriginal} />;
   const resultado = prepararSolucoesDossie(resultadoSalvo);
   const isEmpresarial = tipoAmbiente === "corporativo" || tipoAmbiente === "comercial";
 
@@ -204,29 +207,50 @@ export function RelatorioView({ resultado: resultadoSalvo, imagemOriginal, tipoA
   );
 }
 
-function RelatorioGratuito({ resultado, dossieId }: { resultado: ResultadoDiagnostico; dossieId?: string | undefined }) {
+function RelatorioGratuito({ resultado, imagemOriginal }: { resultado: ResultadoDiagnostico; imagemOriginal: string | null }) {
+  const score = Math.min(100, Math.max(0, resultado.indiceGeralRegeneracao));
   return (
     <div className="report-view report-light space-y-8 bg-background p-5 text-foreground md:p-8">
-      <header>
-        <p className="text-xs uppercase tracking-[0.25em] text-primary">Versão gratuita</p>
-        <h2 className="font-display mt-1 text-3xl md:text-4xl">Dossiê Eco Holístico®</h2>
+      <header className="border-b border-border pb-6 text-center">
+        <p className="text-xs uppercase tracking-[0.25em] text-primary">Introdução gratuita</p>
+        <h2 className="font-display mt-2 text-3xl font-bold text-primary md:text-4xl">Dossiê Eco Holístico®</h2>
       </header>
-      <section className="border-y border-border py-8">
+      <section className="border-b border-border pb-6">
+        <p className="text-xs uppercase tracking-widest text-primary">O que é o Design Eco-Holístico</p>
+        <p className="mt-3 text-sm leading-relaxed">O Design Eco-Holístico é uma harmonização de ambientes: pequenas mudanças em cores, iluminação, tapetes, quadros, plantas, cristais e objetos que ajudam a melhorar o bem-estar de quem vive ou trabalha no espaço, sem obra e sem reforma.</p>
+        <div role="note" className="mt-5 border-l-4 border-primary bg-secondary p-4 text-sm leading-relaxed">
+          <p className="font-bold uppercase tracking-wide text-primary">Importante</p>
+          <p className="mt-1">O Dossiê <strong>NÃO É um projeto de design de interiores</strong>. Ele sugere a harmonização do ambiente com tapetes, cristais, quadros, cores, iluminação e outros elementos.</p>
+        </div>
+      </section>
+      <section className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">Nível {resultado.nivelEcoHolistico}</p>
+          <h3 className="font-display mt-2 text-2xl italic md:text-3xl">{NIVEIS_LABELS[resultado.nivelEcoHolistico]}</h3>
+          {resultado.descricaoNivel && <p className="mt-3 text-sm leading-relaxed">{resultado.descricaoNivel}</p>}
+        </div>
+        <div className="text-center" aria-label={`Índice geral de regeneração ${score} de 100`}>
+          <div className="text-xs uppercase text-muted-foreground">Índice geral</div>
+          <div className="font-display text-5xl text-primary">{score}<span className="text-base text-muted-foreground">/100</span></div>
+        </div>
+      </section>
+      {(imagemOriginal || resultado.resumoAmbiente) && (
+        <section className="grid items-start gap-6 border-y border-border py-8 md:grid-cols-2">
+          {imagemOriginal && <figure className="min-w-0"><figcaption className="mb-2 text-xs font-semibold uppercase">Seu ambiente hoje</figcaption><img src={imagemOriginal} alt="Ambiente original enviado para análise" className="aspect-[4/3] w-full rounded-lg border border-border object-contain" /></figure>}
+          {resultado.resumoAmbiente && <div><p className="text-xs uppercase tracking-widest text-primary">Resumo do ambiente</p><p className="mt-3 text-sm leading-relaxed">{resultado.resumoAmbiente}</p></div>}
+        </section>
+      )}
+      <section className="border-b border-border pb-8">
         <ChapterHeading chapter="profile" title="Seu perfil Eco Holístico" />
         <h3 className="font-display mt-1 text-3xl">{resultado.perfil.nome}</h3>
         {resultado.perfil.fraseIdentidade && <p className="mt-1 italic text-muted-foreground">"{resultado.perfil.fraseIdentidade}"</p>}
         <p className="mt-4 leading-relaxed">{resultado.perfil.descricao}</p>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <PerfilCard title="Força" text={resultado.perfil.forca} />
-          <PerfilCard title="Desafio" text={resultado.perfil.desafio} />
-          <PerfilCard title="Recomendação prioritária" text={resultado.perfil.recomendacaoPrioritaria} />
-        </div>
       </section>
-      <section className="border-y border-border py-8">
+      <section className="border-b border-border pb-8">
         <ChapterHeading chapter="dimensions" title="Equilíbrio dos 5 elementos" />
         <div className="mx-auto max-w-sm"><ElementRadar resultado={resultado} /></div>
       </section>
-      
+      <DossiePaywall />
     </div>
   );
 }

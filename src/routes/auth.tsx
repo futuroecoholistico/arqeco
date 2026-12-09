@@ -204,7 +204,7 @@ function AuthPage() {
                 <Link to="/" hash="planos">Contratar um projeto de interiores</Link>
               </Button>
               <Button asChild variant="paper" className="h-auto whitespace-normal py-4">
-                <Link to="/diagnostico">Fazer seu Dossiê Eco-Holístico (gratuito)</Link>
+                <Link to="/diagnostico">Fazer seu Dossiê Eco-Holístico</Link>
               </Button>
             </div>
           </div>

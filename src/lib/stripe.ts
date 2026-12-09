@@ -23,3 +23,12 @@ export function getStripe(): Promise<Stripe | null> {
 export function getStripeEnvironment(): StripeEnv {
   return paymentsEnvironment();
 }
+
+/** Ambiente de pagamento para consultas de acesso; nunca lança erro (sem chave, vale o ambiente real). */
+export function safeStripeEnvironment(): StripeEnv {
+  try {
+    return paymentsEnvironment();
+  } catch {
+    return "live";
+  }
+}

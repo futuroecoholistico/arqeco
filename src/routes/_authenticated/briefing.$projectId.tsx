@@ -137,7 +137,7 @@ function Wizard({ briefing, projectName, options, files, userId, userEmail, onFi
     if (first.current) { first.current = false; return; }
     setSaveState("saving");
     const t = setTimeout(async () => {
-      await supabase.from("briefings").update({ answers: a as Json, current_step: step, progress: computeProgress(a) }).eq("id", briefing.id);
+      await supabase.from("briefings").update({ answers: a as NonNullable<Json>, current_step: step, progress: computeProgress(a) }).eq("id", briefing.id);
       setSaveState("saved");
     }, 900);
     return () => clearTimeout(t);

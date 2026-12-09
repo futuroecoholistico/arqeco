@@ -6,7 +6,7 @@ export const REFERRAL_PLANS = [
 ] as const;
 export type ReferralPlanSlug = (typeof REFERRAL_PLANS)[number]["slug"];
 
-// The Start plan is free (it does not monetize), so its referral reward is a smaller eco bonus.
+// Start (Dossiê) referrals earn a fixed eco bonus, not a percentage.
 export const START_REFERRAL_ECOS = 10;
 export const PAID_PLAN_COMMISSION_RATE = 10; // percent
 export const PAYOUT_DAY = 20; // day of the month after payment

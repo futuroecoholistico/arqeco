@@ -54,7 +54,7 @@ function ClientDashboard() {
           <div className="border border-border bg-card p-6"><HandCoins className="size-5 text-primary" /><p className="mt-3 font-display text-2xl font-semibold">Indique e ganhe</p><p className="mt-1 text-sm text-muted-foreground">Cadastre-se como afiliado ou creator e receba 10% de comissão em cada plano vendido e 10 ecos por Dossiê Start.</p><Button asChild variant="editorial" size="sm" className="mt-4"><Link to="/afiliado">Quero ser afiliado <ArrowRight /></Link></Button></div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="editorial"><Link to="/diagnostico">Criar Dossiê gratuito <ArrowRight /></Link></Button><Button asChild variant="paper"><Link to="/meus-diagnosticos">Meus dossiês</Link></Button></div>
+        <div className="mt-8 flex flex-wrap gap-3"><Button asChild variant="editorial"><Link to="/diagnostico">Criar Dossiê <ArrowRight /></Link></Button><Button asChild variant="paper"><Link to="/meus-diagnosticos">Meus dossiês</Link></Button></div>
         {projects.isLoading && <p className="mt-8 text-sm text-muted-foreground">Carregando…</p>}
         {!projects.isLoading && (projects.data ?? []).length === 0 && (
           <div className="mt-10 border border-border bg-card p-8">

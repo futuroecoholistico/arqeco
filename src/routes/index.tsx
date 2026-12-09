@@ -2,6 +2,7 @@ import heroVideoAsset from "@/assets/video/interiores-hero.mp4.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { DossiePriceNote } from "@/components/eco/DossiePaywall";
 import { ArrowRight, Briefcase, Gift, Home as HomeIcon, MoveHorizontal, PenTool, Quote } from "lucide-react";
 import heroImage from "@/assets/home-hero.jpg";
 import karinaKoch from "@/assets/karina-koch.jpg.asset.json";
@@ -129,10 +130,11 @@ function Home() {
         <div className="mx-auto grid max-w-5xl overflow-hidden border border-dashed border-primary bg-secondary md:grid-cols-[260px_1fr]">
           <img src={startPlanImageAsset.url} alt="Canto de meditação com almofada de chão, pedras e plantas" loading="lazy" decoding="async" className="h-full min-h-48 w-full object-cover" />
           <div className="p-7">
-            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary"><Gift className="size-4" aria-hidden="true" /> Um presente da ARQECO para você</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold">Dossiê Eco-Holístico gratuito</h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Uma leitura gratuita de harmonização do seu ambiente — cores, iluminação, tapetes, quadros, plantas e cristais — para melhorar o seu bem-estar. Não é um projeto de interiores: é um primeiro olhar, com carinho, sobre o espaço onde você vive.</p>
-            <Button asChild variant="paper" className="mt-5"><Link to="/diagnostico">Receber meu presente <ArrowRight /></Link></Button>
+            <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-primary"><Gift className="size-4" aria-hidden="true" /> Comece pela introdução gratuita</p>
+            <h2 className="mt-3 font-display text-3xl font-semibold">Dossiê Eco-Holístico</h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Uma leitura de harmonização do seu ambiente — cores, iluminação, tapetes, quadros, plantas e cristais — para melhorar o seu bem-estar. Não é um projeto de interiores: é um primeiro olhar, com carinho, sobre o espaço onde você vive.</p>
+            <DossiePriceNote className="mt-3 text-sm font-semibold text-primary" />
+            <Button asChild variant="paper" className="mt-5"><Link to="/diagnostico">Começar meu dossiê <ArrowRight /></Link></Button>
           </div>
         </div>
       </section>

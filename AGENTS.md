@@ -44,3 +44,4 @@
 - Public pages say "tecnologia com IA", never "Zoe"; Zoe stays named only inside the professional panel.
 - Home and public portfolio galleries share portfolioItems from site/sections.tsx so uploaded project imagery remains consistent across pages.
 - Lifestyle prices are stored per option (not computed in code); room sizes offered are the Viver Bem option labels.
+- Dossiê paywall: SQL `has_dossie_access` decides; non-subscribers get `versaoIntroducao` server-side. Plans in `dossie_subscription_plans`; only the payments webhook writes `subscriptions`.

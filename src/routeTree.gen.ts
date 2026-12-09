@@ -27,6 +27,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermosRouteImport } from './routes/termos'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAfiliadoRouteImport } from './routes/_authenticated/afiliado'
+import { Route as AuthenticatedAssinaturaDossieRouteImport } from './routes/_authenticated/assinatura-dossie'
 import { Route as AuthenticatedConstruirRouteImport } from './routes/_authenticated/construir'
 import { Route as AuthenticatedContratarRouteImport } from './routes/_authenticated/contratar'
 import { Route as AuthenticatedFornecedorRouteImport } from './routes/_authenticated/fornecedor'
@@ -137,6 +138,12 @@ const AuthenticatedAfiliadoRoute = AuthenticatedAfiliadoRouteImport.update({
   path: '/afiliado',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAssinaturaDossieRoute =
+  AuthenticatedAssinaturaDossieRouteImport.update({
+    id: '/assinatura-dossie',
+    path: '/assinatura-dossie',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedConstruirRoute = AuthenticatedConstruirRouteImport.update({
   id: '/construir',
   path: '/construir',
@@ -264,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/afiliado': typeof AuthenticatedAfiliadoRoute
+  '/assinatura-dossie': typeof AuthenticatedAssinaturaDossieRoute
   '/construir': typeof AuthenticatedConstruirRoute
   '/contratar': typeof AuthenticatedContratarRoute
   '/fornecedor': typeof AuthenticatedFornecedorRoute
@@ -303,6 +311,7 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/afiliado': typeof AuthenticatedAfiliadoRoute
+  '/assinatura-dossie': typeof AuthenticatedAssinaturaDossieRoute
   '/construir': typeof AuthenticatedConstruirRoute
   '/contratar': typeof AuthenticatedContratarRoute
   '/fornecedor': typeof AuthenticatedFornecedorRoute
@@ -344,6 +353,7 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/afiliado': typeof AuthenticatedAfiliadoRoute
+  '/_authenticated/assinatura-dossie': typeof AuthenticatedAssinaturaDossieRoute
   '/_authenticated/construir': typeof AuthenticatedConstruirRoute
   '/_authenticated/contratar': typeof AuthenticatedContratarRoute
   '/_authenticated/fornecedor': typeof AuthenticatedFornecedorRoute
@@ -385,6 +395,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/admin'
     | '/afiliado'
+    | '/assinatura-dossie'
     | '/construir'
     | '/contratar'
     | '/fornecedor'
@@ -424,6 +435,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/admin'
     | '/afiliado'
+    | '/assinatura-dossie'
     | '/construir'
     | '/contratar'
     | '/fornecedor'
@@ -464,6 +476,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/_authenticated/admin'
     | '/_authenticated/afiliado'
+    | '/_authenticated/assinatura-dossie'
     | '/_authenticated/construir'
     | '/_authenticated/contratar'
     | '/_authenticated/fornecedor'
@@ -641,6 +654,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAfiliadoRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/assinatura-dossie': {
+      id: '/_authenticated/assinatura-dossie'
+      path: '/assinatura-dossie'
+      fullPath: '/assinatura-dossie'
+      preLoaderRoute: typeof AuthenticatedAssinaturaDossieRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/construir': {
       id: '/_authenticated/construir'
       path: '/construir'
@@ -787,6 +807,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedAfiliadoRoute: typeof AuthenticatedAfiliadoRoute
+  AuthenticatedAssinaturaDossieRoute: typeof AuthenticatedAssinaturaDossieRoute
   AuthenticatedConstruirRoute: typeof AuthenticatedConstruirRoute
   AuthenticatedContratarRoute: typeof AuthenticatedContratarRoute
   AuthenticatedFornecedorRoute: typeof AuthenticatedFornecedorRoute
@@ -804,6 +825,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedAfiliadoRoute: AuthenticatedAfiliadoRoute,
+  AuthenticatedAssinaturaDossieRoute: AuthenticatedAssinaturaDossieRoute,
   AuthenticatedConstruirRoute: AuthenticatedConstruirRoute,
   AuthenticatedContratarRoute: AuthenticatedContratarRoute,
   AuthenticatedFornecedorRoute: AuthenticatedFornecedorRoute,

@@ -601,6 +601,7 @@ export type Database = {
         Row: {
           amount_cents: number
           billing_interval: string
+          commitment_months: number
           created_at: string
           is_active: boolean
           monthly_cents: number
@@ -613,6 +614,7 @@ export type Database = {
         Insert: {
           amount_cents: number
           billing_interval: string
+          commitment_months?: number
           created_at?: string
           is_active?: boolean
           monthly_cents: number
@@ -624,6 +626,7 @@ export type Database = {
         Update: {
           amount_cents?: number
           billing_interval?: string
+          commitment_months?: number
           created_at?: string
           is_active?: boolean
           monthly_cents?: number
