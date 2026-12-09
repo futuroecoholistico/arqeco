@@ -13,14 +13,14 @@ const section = (eyebrow: string, title: string, body: string, extra = "") => `
 </td></tr>`;
 
 export const DEFAULT_NEWSLETTER_SUBJECT =
-  "A nova plataforma ARQECO está no ar: Black Friday e Dossiê Eco Holístico de presente";
+  "A nova plataforma ARQECO está no ar: Black Friday e introdução gratuita do Dossiê Eco Holístico";
 
 export const DEFAULT_NEWSLETTER_HTML = `<!doctype html><html lang="pt-BR"><body style="margin:0;background:#ffffff">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4efe6"><tr><td align="center" style="padding:24px 12px">
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fbf8f2">
 <tr><td style="background:#141414;padding:16px 40px;text-align:right;font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:#e8dcc4;font-weight:bold">BLACK FRIDAY 2026</td></tr>
 ${section("LANÇAMENTO OFICIAL DA PLATAFORMA", "Arquitetura sustentável,<br/>acessível e 100% online.", "Apresentamos a nova plataforma digital da ARQECO. Projetar o seu espaço com responsabilidade ecológica e harmonia visual agora é simples, ágil e acessível de qualquer lugar.", btn("EXPLORAR OFERTAS DE LANÇAMENTO"))}
-${section("PRESENTE ESPECIAL • PLANO START", "Ganhe o Dossiê Eco Holístico", "No Plano Start, durante a Black Friday de lançamento, você conhece gratuitamente a introdução do nosso guia exclusivo para harmonizar energias, ventilação e materiais no seu ambiente.", btn("GARANTIR MEU DOSSIÊ"))}
+${section("INTRODUÇÃO GRATUITA • PLANO START", "Conheça o Dossiê Eco Holístico", "No Plano Start, durante a Black Friday de lançamento, você conhece gratuitamente a introdução do nosso guia exclusivo para harmonizar energias, ventilação e materiais no seu ambiente.", btn("GARANTIR MEU DOSSIÊ"))}
 ${section("PARA ARQUITETOS E DESIGNERS", "Potencialize seus projetos com o ArqEco Pro", "<strong>01. Recursos &amp; Expertise</strong><br/>Acesse bibliotecas técnicas de bioconstrução, I.A. especializada em projetos, memoriais sustentáveis e metodologias validadas para aplicar imediatamente no seu escritório.<br/><br/><strong>02. Cursos Exclusivos</strong><br/>Capacitação contínua em arquitetura bioclimática, design regenerativo, interiores holísticos e Negócios Sustentáveis com Propósito, com condições inéditas por tempo limitado.")}
 <tr><td style="background:#1f3a27;padding:44px 40px;text-align:center">
   <p style="margin:0 0 12px;font-family:Arial,sans-serif;font-size:11px;letter-spacing:3px;color:#e8dcc4">TEMPO LIMITADO • NOVEMBRO 2026</p>

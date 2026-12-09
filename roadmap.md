@@ -35,3 +35,5 @@
 - [x] Acompanhamento recorrente Eco-Holístico cancelado em favor do Dossiê Eco-Holístico gratuito como bônus dos projetos.
 - [x] Organizar a entrada por “Vai construir?” e “Vai reformar/decorar?”, com formulário de construção, envio à equipe e agendamento de reunião.
 - [x] Atualizar Viver Bem e Lifestyle, remover Design Eco-Holístico dos planos, incluir ambientes extras a R$ 450 e oferecer o Dossiê Eco-Holístico gratuito como bônus em todos os pacotes de projeto ARQECO.
+
+- [x] Dossiê por assinatura: introdução gratuita, relatório protegido, mensal R$ 39,90 e anual R$ 24,90 cobrados mensalmente com permanência de 12 meses; pagamento de teste confirmou a assinatura e liberou o relatório; celular, home e /casa conferidos.

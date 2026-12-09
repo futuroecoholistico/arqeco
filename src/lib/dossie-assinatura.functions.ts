@@ -4,6 +4,8 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createStripeClient, getStripeErrorMessage } from "@/lib/stripe.server";
 import { temAcessoDossie } from "@/lib/dossie-acesso.server";
 import { fimPermanencia } from "@/lib/dossie-acesso";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 const envSchema = z.enum(["sandbox", "live"]);
 const ATIVAS = ["active", "trialing", "past_due"];
@@ -12,7 +14,7 @@ const ATIVAS = ["active", "trialing", "past_due"];
 export type AssinaturaDossie = { status: string; priceId: string; planName: string | null; currentPeriodEnd: string | null; cancelAtPeriodEnd: boolean; permanenciaAte: string | null };
 
 type SubRow = { status: string; price_id: string; created_at: string };
-async function permanencia(supabase: { from: (t: "dossie_subscription_plans") => any }, sub: SubRow): Promise<{ planName: string | null; ate: string | null }> {
+async function permanencia(supabase: SupabaseClient<Database>, sub: SubRow): Promise<{ planName: string | null; ate: string | null }> {
   const { data: plan } = await supabase.from("dossie_subscription_plans").select("name,commitment_months").eq("price_id", sub.price_id).maybeSingle();
   const fim = plan ? fimPermanencia(sub.created_at, plan.commitment_months ?? 0) : null;
   const vigente = fim && ATIVAS.includes(sub.status) && new Date(fim).getTime() > Date.now() ? fim : null;
@@ -46,11 +48,12 @@ type CheckoutResult = { clientSecret: string } | { error: string };
 /** Abre a assinatura do Dossiê. O valor vem do preço cadastrado; o navegador só informa qual plano. */
 export const createDossieCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ priceId: z.string().regex(/^[a-z0-9_]{3,40}$/), returnUrl: z.string().url().max(500), environment: envSchema }).parse(d))
+  .inputValidator((d) => z.object({ priceId: z.string().regex(/^[a-z0-9_]{3,40}$/), returnUrl: z.string().url().max(500), environment: envSchema, acceptsCommitment: z.boolean().default(false) }).parse(d))
   .handler(async ({ data, context }): Promise<CheckoutResult> => {
     const userId = context.userId;
-    const { data: plan } = await context.supabase.from("dossie_subscription_plans").select("price_id").eq("price_id", data.priceId).eq("is_active", true).maybeSingle();
+    const { data: plan } = await context.supabase.from("dossie_subscription_plans").select("price_id,amount_cents,billing_interval,commitment_months").eq("price_id", data.priceId).eq("is_active", true).maybeSingle();
     if (!plan) return { error: "Plano não encontrado." };
+    if (plan.commitment_months > 0 && !data.acceptsCommitment) return { error: "Aceite a permanência mínima do plano anual antes de continuar." };
     const { data: ativas } = await context.supabase.from("subscriptions").select("id").eq("user_id", userId).eq("environment", data.environment).in("status", ATIVAS).limit(1);
     if (ativas?.length) return { error: "Você já tem uma assinatura ativa do Dossiê." };
 
@@ -58,7 +61,7 @@ export const createDossieCheckout = createServerFn({ method: "POST" })
       const stripe = createStripeClient(data.environment);
       const prices = await stripe.prices.list({ lookup_keys: [plan.price_id] });
       const price = prices.data[0];
-      if (!price || price.type !== "recurring") return { error: "Plano de assinatura indisponível no momento." };
+      if (!price || price.type !== "recurring" || price.unit_amount !== plan.amount_cents || price.recurring?.interval !== plan.billing_interval) return { error: "Plano de assinatura indisponível no momento." };
 
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       const { data: account } = await supabaseAdmin.auth.admin.getUserById(userId);
@@ -88,7 +91,7 @@ export const createDossieCheckout = createServerFn({ method: "POST" })
         locale: "pt-BR",
         line_items: [{ price: price.id, quantity: 1 }],
         metadata: { userId, kind: "dossie", managed_payments: "false" },
-        subscription_data: { metadata: { userId, kind: "dossie" } },
+        subscription_data: { metadata: { userId, kind: "dossie", commitmentMonths: String(plan.commitment_months), acceptedCommitmentAt: new Date().toISOString() } },
       });
       return { clientSecret: session.client_secret ?? "" };
     } catch (e) {

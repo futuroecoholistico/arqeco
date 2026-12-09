@@ -34,6 +34,8 @@ function AssinaturaDossie() {
   const getAccess = useServerFn(getDossieAccess);
   const plans = useDossiePlans();
   const [priceId, setPriceId] = useState<string | null>(null);
+  const [acceptsCommitment, setAcceptsCommitment] = useState(false);
+  const selected = plans.data?.find((p) => p.price_id === priceId);
   const access = useQuery({
     queryKey: ["dossie-access"],
     queryFn: () => getAccess({ data: { environment: safeStripeEnvironment() } }),
@@ -96,19 +98,20 @@ function AssinaturaDossie() {
               </article>
             ))}
           </div>
-          {priceId && <div className="mt-8 border border-border bg-card"><DossieCheckout key={priceId} priceId={priceId} /></div>}
+          {selected && selected.commitment_months > 0 && <label className="mt-6 flex items-start gap-3 text-sm"><input type="checkbox" checked={acceptsCommitment} onChange={(e) => setAcceptsCommitment(e.target.checked)} className="mt-1 accent-primary" /><span>Concordo com a cobrança de {precoBRL(selected.monthly_cents)} por mês e a permanência mínima de {selected.commitment_months} meses do plano anual.</span></label>}
+          {priceId && selected && (selected.commitment_months === 0 || acceptsCommitment) && <div className="mt-8 border border-border bg-card"><DossieCheckout key={priceId} priceId={priceId} acceptsCommitment={acceptsCommitment} /></div>}
         </>
       )}
     </div></PartnerShell>
   );
 }
 
-function DossieCheckout({ priceId }: { priceId: string }) {
+function DossieCheckout({ priceId, acceptsCommitment }: { priceId: string; acceptsCommitment: boolean }) {
   const [checkoutError, setCheckoutError] = useState("");
   const [options] = useState(() => ({
     fetchClientSecret: async () => {
       try {
-        const result = await createDossieCheckout({ data: { priceId, environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/assinatura-dossie?session_id={CHECKOUT_SESSION_ID}` } });
+        const result = await createDossieCheckout({ data: { priceId, acceptsCommitment, environment: getStripeEnvironment(), returnUrl: `${window.location.origin}/assinatura-dossie?session_id={CHECKOUT_SESSION_ID}` } });
         if ("error" in result) throw new Error(result.error);
         if (!result.clientSecret) throw new Error("O pagamento não pôde ser iniciado. Tente novamente.");
         return result.clientSecret;
